@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import tn.esprit.spring.dto.UserDto;
 import tn.esprit.spring.entities.User;
 import tn.esprit.spring.services.IUserService;
 
@@ -34,9 +35,8 @@ public class UserRestControl {
 
 	// Ajouter User : http://localhost:????/timesheet-devops/add-user 
 	@PostMapping("/add-user")
-	public User addUser(@RequestBody User u) {
-		User user = userService.addUser(u); 
-		return user;
+	public User addUser(@RequestBody UserDto userDto) {
+		return userService.addUser(userDto.toEntity());
 	}
 
 	
@@ -50,8 +50,8 @@ public class UserRestControl {
 	// Modifier User 
 	// http://localhost:????/timesheet-devops/modify-user 
 	@PutMapping("/modify-user") 
-	public User updateUser(@RequestBody User user) {
-		return userService.updateUser(user);
+	public User updateUser(@RequestBody UserDto userDto) {
+		return userService.updateUser(userDto.toEntity());
 	}
 	 
 } 
