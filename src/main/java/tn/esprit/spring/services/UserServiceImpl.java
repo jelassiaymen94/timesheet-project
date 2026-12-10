@@ -24,7 +24,7 @@ public class UserServiceImpl implements IUserService {
 	@Override
 	public List<User> retrieveAllUsers() { 
 
-		return null;
+		return userRepository.findAll();
 	}
 
 
@@ -49,7 +49,6 @@ public class UserServiceImpl implements IUserService {
 	public User updateUser(User u) {
 
 		User userUpdated = null; 
-		User u_saved = null; 
 
 		
 		try {
@@ -87,6 +86,7 @@ public class UserServiceImpl implements IUserService {
 				u = optionalUser.get();
 			}
 		} catch (Exception e) {
+			l.error("error in retrieveUser()", e);
 		}
 
 		return u;
