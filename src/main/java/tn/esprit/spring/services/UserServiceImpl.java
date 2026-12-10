@@ -1,6 +1,7 @@
 package tn.esprit.spring.services;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -81,8 +82,10 @@ public class UserServiceImpl implements IUserService {
 	public User retrieveUser(String id) {
 		User u = null;
 		try {
-			u =  userRepository.findById(Long.parseLong(id)).get();
-
+			Optional<User> optionalUser = userRepository.findById(Long.parseLong(id));
+			if (optionalUser.isPresent()) {
+				u = optionalUser.get();
+			}
 		} catch (Exception e) {
 		}
 
